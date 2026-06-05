@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Consultório Odontológico Dra. Jaqueline Samara | Salgado, Caruaru-PE</title>
+  <meta name="description" content="Atendimento odontológico humanizado em Caruaru-PE. Nota 5,0 estrelas. Agende sua consulta com a Dra. Jaqueline Samara."/>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['Poppins', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            primary:   { DEFAULT: '#2563EB', dark: '#1d4ed8', light: '#3b82f6', xlight: '#EFF6FF' },
+            secondary: { DEFAULT: '#7C3AED', dark: '#6d28d9', light: '#8b5cf6', xlight: '#F5F3FF' },
+            accent:    { DEFAULT: '#F97316', dark: '#ea6c0a', light: '#fb923c', xlight: '#FFF7ED' },
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #ffffff;
+      color: #111827;
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #2563EB; border-radius: 3px; }
+
+    /* ── GRADIENT TEXT ── */
+    .gradient-text {
+      background: linear-gradient(135deg, #2563EB 0%, #7C3AED 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .gradient-text-warm {
+      background: linear-gradient(135deg, #F97316 0%, #7C3AED 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ── BLOB BG ── */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.12;
+      pointer-events: none;
+      animation: blob-float 8s ease-in-out infinite alternate;
+    }
+    @keyframes blob-float {
+      from { transform: translate(0,0) scale(1); }
+      to   { transform: translate(30px, -20px) scale(1.08); }
+    }
+
+    /* ── HEADER ── */
+    #mainHeader {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+      transition: all 0.4s ease;
+      padding: 20px 0;
+    }
+    #mainHeader.scrolled {
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 1px 0 rgba(0,0,0,0.06);
+      padding: 12px 0;
+    }
+    .nav-link {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #374151;
+      text-decoration: none;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute; bottom: -3px; left: 0; right: 100%;
+      height: 2px;
+      background: #2563EB;
+      transition: right 0.3s ease;
+    }
+    .nav-link:hover { color: #2563EB; }
+    .nav-link:hover::after { right: 0; }
+
+    /* ── BUTTONS ── */
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, #2563EB, #7C3AED);
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      cursor: pointer; border: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(37,99,235,0.3);
+      font-family: 'Inter', sans-serif;
+      position: relative; overflow: hidden;
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: rgba(255,255,255,0.12);
+      transform: translateX(-100%) skewX(-20deg);
+      transition: transform 0.5s ease;
+    }
+    .btn-primary:hover::before { transform: translateX(120%) skewX(-20deg); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(37,99,235,0.4); }
+
+    .btn-accent {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, #F97316, #ea6c0a);
+      color: #fff;
+      padding: 16px 36px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      cursor: pointer; border: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 24px rgba(249,115,22,0.35);
+      font-family: 'Inter', sans-serif;
+      position: relative; overflow: hidden;
+      animation: pulse-accent 2.5s ease-in-out infinite;
+    }
+    .btn-accent:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(249,115,22,0.5); }
+    @keyframes pulse-accent {
+      0%, 100% { box-shadow: 0 4px 24px rgba(249,115,22,0.35); }
+      50%       { box-shadow: 0 4px 36px rgba(249,115,22,0.6); }
+    }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent;
+      color: #2563EB;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 2px solid #2563EB;
+      transition: all 0.3s ease;
+      font-family: 'Inter', sans-serif;
+    }
+    .btn-outline:hover { background: #2563EB; color: #fff; transform: translateY(-2px); }
+
+    /* ── HERO ── */
+    .hero-section {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, #f8faff 0%, #f0f4ff 50%, #fdf4ff 100%);
+      padding-top: 90px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(37,99,235,0.08);
+      border: 1px solid rgba(37,99,235,0.18);
+      color: #2563EB;
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .hero-badge .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #2563EB;
+      animation: pulse-dot 1.5s ease-in-out infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(0.7); }
+    }
+
+    .hero-stat-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px 24px;
+      box-shadow: 0 4px 32px rgba(0,0,0,0.08);
+      border: 1px solid rgba(0,0,0,0.05);
+      animation: float-card 4s ease-in-out infinite alternate;
+    }
+    @keyframes float-card {
+      from { transform: translateY(0); }
+      to   { transform: translateY(-10px); }
+    }
+    .hero-stat-card-2 { animation-delay: -2s; }
+
+    /* ── SECTION LABELS ── */
+    .section-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, rgba(37,99,235,0.08), rgba(124,58,237,0.08));
+      border: 1px solid rgba(37,99,235,0.15);
+      color: #2563EB;
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .section-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: #111827;
+    }
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: #6b7280;
+      line-height: 1.7;
+    }
+
+    /* ── BENEFIT CARDS ── */
+    .benefit-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 36px 28px;
+      border: 1px solid rgba(0,0,0,0.06);
+      transition: all 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .benefit-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #2563EB, #7C3AED);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .benefit-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(37,99,235,0.12); }
+    .benefit-card:hover::before { transform: scaleX(1); }
+    .benefit-icon {
+      width: 56px; height: 56px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .step-card {
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center;
+      padding: 36px 24px;
+      background: #fff;
+      border-radius: 20px;
+      border: 1px solid rgba(0,0,0,0.06);
+      transition: all 0.3s;
+      position: relative;
+    }
+    .step-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(37,99,235,0.1); }
+    .step-num {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: linear-gradient(135deg, #2563EB, #7C3AED);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 20px rgba(37,99,235,0.3);
+    }
+    .step-connector {
+      position: absolute; top: 56px; left: calc(100% - 2px);
+      width: 100%; height: 2px;
+      background: linear-gradient(90deg, #2563EB, #7C3AED);
+      opacity: 0.2;
+    }
+
+    /* ── DIFFERENTIAL CARDS ── */
+    .diff-card {
+      background: linear-gradient(135deg, #f8faff, #fdf4ff);
+      border-radius: 20px;
+      padding: 32px 28px;
+      border: 1px solid rgba(37,99,235,0.1);
+      transition: all 0.35s ease;
+    }
+    .diff-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(124,58,237,0.12); border-color: rgba(124,58,237,0.2); }
+
+    /* ── TESTIMONIALS ── */
+    .testimonial-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 32px;
+      border: 1px solid rgba(0,0,0,0.06);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+      transition: all 0.3s;
+    }
+    .testimonial-card:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(37,99,235,0.1); }
+
+    /* ── FAQ ── */
+    .faq-item { border-bottom: 1px solid #e5e7eb; }
+    .faq-btn {
+      width: 100%; display: flex; justify-content: space-between; align-items: center;
+      padding: 22px 0;
+      background: none; border: none; cursor: pointer;
+      font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 600;
+      color: #111827; text-align: left;
+      transition: color 0.2s;
+    }
+    .faq-btn:hover { color: #2563EB; }
+    .faq-btn .icon {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: linear-gradient(135deg, #EFF6FF, #F5F3FF);
+      border: 1px solid rgba(37,99,235,0.15);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.3s;
+    }
+    .faq-btn.open .icon { background: linear-gradient(135deg, #2563EB, #7C3AED); }
+    .faq-btn.open .icon svg { stroke: #fff; transform: rotate(45deg); }
+    .faq-btn .icon svg { transition: transform 0.3s; stroke: #2563EB; }
+    .faq-content {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1), padding 0.3s;
+      font-size: 0.95rem; color: #6b7280; line-height: 1.75;
+    }
+    .faq-content.open { max-height: 300px; padding-bottom: 20px; }
+
+    /* ── CTA SECTION ── */
+    .cta-section {
+      background: linear-gradient(135deg, #1e3a8a 0%, #4c1d95 50%, #1e3a8a 100%);
+      background-size: 200% 200%;
+      animation: gradient-shift 6s ease infinite;
+      position: relative; overflow: hidden;
+    }
+    @keyframes gradient-shift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      background: linear-gradient(135deg, #2563EB, #7C3AED);
+    }
+
+    /* ── DEMO MODAL ── */
+    .demo-modal-overlay {
+      position: fixed; inset: 0; z-index: 10000;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center;
+      padding: 24px;
+    }
+    .demo-modal-overlay.active { display: flex; }
+    .demo-modal {
+      background: #fff;
+      border-radius: 24px;
+      padding: 48px 40px;
+      max-width: 480px; width: 100%;
+      text-align: center;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.2);
+      animation: modal-in 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    @keyframes modal-in {
+      from { opacity: 0; transform: scale(0.85) translateY(20px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .demo-icon {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: linear-gradient(135deg, #EFF6FF, #F5F3FF);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 24px;
+    }
+
+    /* ── MOBILE MENU ── */
+    .mobile-nav {
+      display: none; position: fixed; inset: 0; z-index: 998;
+      background: #fff;
+      flex-direction: column; align-items: center; justify-content: center; gap: 36px;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a { font-family: 'Poppins',sans-serif; font-size: 1.8rem; font-weight: 600; color: #111827; text-decoration: none; }
+    .mobile-nav a:hover { color: #2563EB; }
+
+    /* ── REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(28px); }
+
+    /* ── FOOTER ── */
+    footer { background: #0f172a; }
+    .footer-link { color: #94a3b8; font-size: 0.875rem; text-decoration: none; transition: color 0.2s; }
+    .footer-link:hover { color: #fff; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .hero-cards { display: none; }
+      .steps-grid { grid-template-columns: 1fr !important; }
+      .diff-grid  { grid-template-columns: 1fr !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ DEMO MODAL ══ -->
+<div class="demo-modal-overlay" id="demoModal">
+  <div class="demo-modal">
+    <div class="demo-icon">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" y1="8" x2="12" y2="12"/>
+        <line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+    </div>
+    <h3 style="font-family:'Poppins',sans-serif;font-size:1.5rem;font-weight:700;color:#111827;margin-bottom:12px;">Site Demonstrativo</h3>
+    <p style="color:#6b7280;font-size:0.95rem;line-height:1.7;margin-bottom:28px;">
+      Esta é uma <strong style="color:#2563EB;">página de exemplo</strong> criada para demonstrar o design e a estrutura do site. Os dados de contato e as funcionalidades de agendamento são fictícios.
+    </p>
+    <div style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#EFF6FF,#F5F3FF);border:1px solid rgba(37,99,235,0.2);border-radius:100px;padding:8px 18px;margin-bottom:28px;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="#F97316"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <span style="font-size:0.78rem;font-weight:600;color:#2563EB;">Para contratar um site como este, entre em contato!</span>
+    </div>
+    <button onclick="closeDemoModal()" class="btn-primary" style="width:100%;justify-content:center;">Entendi, fechar</button>
+  </div>
+</div>
+
+<!-- ══ MOBILE NAV ══ -->
+<div class="mobile-nav" id="mobileNav">
+  <button onclick="toggleNav()" style="position:absolute;top:24px;right:24px;background:none;border:none;cursor:pointer;">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <a href="#beneficios" onclick="toggleNav()">Benefícios</a>
+  <a href="#como-funciona" onclick="toggleNav()">Como Funciona</a>
+  <a href="#diferenciais" onclick="toggleNav()">Diferenciais</a>
+  <a href="#depoimentos" onclick="toggleNav()">Depoimentos</a>
+  <a href="#faq" onclick="toggleNav()">FAQ</a>
+  <button onclick="openDemoModal();toggleNav();" class="btn-primary">Agendar Consulta</button>
+</div>
+
+<!-- ══════ HEADER ══════ -->
+<header id="mainHeader">
+  <div style="max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;">
+
+    <!-- Logo -->
+    <a href="#" style="text-decoration:none;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#2563EB,#7C3AED);display:flex;align-items:center;justify-content:center;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+            <path d="M12 22c0-5.523 0-8.284 0-10C12 7.716 12 5 9 3c-3 0-5 2.5-5 5.5 0 4.5 3 6.5 3 6.5"/>
+            <path d="M12 22c0-5.523 0-8.284 0-10 0-4.284 0-7 3-9 3 0 5 2.5 5 5.5 0 4.5-3 6.5-3 6.5"/>
+          </svg>
+        </div>
+        <div>
+          <div style="font-family:'Poppins',sans-serif;font-size:0.95rem;font-weight:700;color:#111827;line-height:1.1;">Dra. Jaqueline Samara</div>
+          <div style="font-size:0.65rem;color:#6b7280;letter-spacing:0.08em;text-transform:uppercase;">Odontologia · Caruaru PE</div>
+        </div>
+      </div>
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav style="display:flex;align-items:center;gap:32px;" class="hidden md:flex">
+      <a href="#beneficios"    class="nav-link">Benefícios</a>
+      <a href="#como-funciona" class="nav-link">Como Funciona</a>
+      <a href="#diferenciais"  class="nav-link">Diferenciais</a>
+      <a href="#depoimentos"   class="nav-link">Depoimentos</a>
+      <a href="#faq"           class="nav-link">FAQ</a>
+    </nav>
+
+    <div style="display:flex;align-items:center;gap:12px;">
+      <button onclick="openDemoModal()" class="btn-primary hidden md:inline-flex" id="header-cta" style="padding:10px 20px;font-size:0.82rem;">
+        Agendar Consulta
+      </button>
+      <button onclick="toggleNav()" class="md:hidden" style="background:none;border:none;cursor:pointer;padding:4px;">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ══════ HERO ══════ -->
+<section class="hero-section" id="home">
+
+  <!-- Blobs -->
+  <div class="blob" style="width:500px;height:500px;background:#2563EB;top:-100px;right:-100px;animation-duration:10s;"></div>
+  <div class="blob" style="width:400px;height:400px;background:#7C3AED;bottom:-80px;left:-80px;animation-duration:12s;animation-delay:-4s;"></div>
+  <div class="blob" style="width:250px;height:250px;background:#F97316;top:40%;right:20%;animation-duration:8s;animation-delay:-2s;opacity:0.08;"></div>
+
+  <div style="max-width:1200px;margin:0 auto;padding:80px 24px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;position:relative;z-index:2;" class="hero-grid">
+
+    <!-- Left -->
+    <div>
+      <div class="hero-badge mb-6" id="heroBadge" style="opacity:0;">
+        <div class="dot"></div>
+        ⭐ Avaliação 5,0 — Caruaru, PE
+      </div>
+      <h1 id="heroH1" style="font-family:'Poppins',sans-serif;font-size:clamp(2.4rem,5vw,3.8rem);font-weight:800;line-height:1.1;color:#111827;margin-bottom:20px;opacity:0;">
+        Seu sorriso <span class="gradient-text">merece o</span><br/>
+        melhor cuidado
+      </h1>
+      <p id="heroP" style="font-size:1.1rem;color:#6b7280;line-height:1.75;margin-bottom:36px;opacity:0;">
+        Atendimento odontológico <strong style="color:#111827;">humanizado</strong>, com paciência, atenção e carinho. Dra. Jaqueline Samara — referência em saúde bucal no bairro Salgado, Caruaru-PE.
+      </p>
+      <div id="heroActions" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;opacity:0;">
+        <button onclick="openDemoModal()" class="btn-accent" id="hero-cta-btn">
+          📅 Agendar Consulta
+        </button>
+        <a href="tel:+5581995835980" class="btn-outline" id="hero-phone-btn">
+          📞 Ligar Agora
+        </a>
+      </div>
+
+      <!-- Trust row -->
+      <div id="heroTrust" style="display:flex;align-items:center;gap:24px;margin-top:40px;flex-wrap:wrap;opacity:0;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div style="display:flex;">
+            <div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#2563EB,#7C3AED);border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:0.7rem;color:#fff;font-weight:700;margin-left:-8px;">JF</div>
+            <div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#F97316,#7C3AED);border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:0.7rem;color:#fff;font-weight:700;margin-left:-8px;">AM</div>
+            <div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#7C3AED,#2563EB);border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:0.7rem;color:#fff;font-weight:700;margin-left:-8px;">RS</div>
+          </div>
+          <span style="font-size:0.82rem;color:#6b7280;">+15 pacientes satisfeitos</span>
+        </div>
+        <div style="width:1px;height:24px;background:#e5e7eb;"></div>
+        <div style="display:flex;align-items:center;gap:4px;">
+          <span style="color:#F97316;">★★★★★</span>
+          <span style="font-size:0.82rem;font-weight:600;color:#111827;">5,0</span>
+          <span style="font-size:0.82rem;color:#6b7280;">avaliação</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right — floating cards -->
+    <div class="hero-cards" style="position:relative;height:460px;">
+
+      <!-- Main image card -->
+      <div style="position:absolute;inset:0;border-radius:24px;overflow:hidden;box-shadow:0 32px 80px rgba(37,99,235,0.18);">
+        <img src="https://images.unsplash.com/photo-1588776814546-1ffbb7bde83c?w=700&q=85&fit=crop" alt="Consultório moderno" style="width:100%;height:100%;object-fit:cover;"/>
+        <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 50%,rgba(17,24,39,0.7));"></div>
+        <div style="position:absolute;bottom:24px;left:24px;right:24px;">
+          <div style="background:rgba(255,255,255,0.12);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.2);border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:12px;">
+            <div style="width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,#F97316,#ea6c0a);display:flex;align-items:center;justify-content:center;">
+              📅
+            </div>
+            <div>
+              <div style="font-size:0.8rem;font-weight:600;color:#fff;">Agendamento fácil</div>
+              <div style="font-size:0.7rem;color:rgba(255,255,255,0.65);">Horário comercial · Salgado, Caruaru</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating stat 1 -->
+      <div class="hero-stat-card" style="position:absolute;top:-20px;right:-20px;z-index:10;min-width:130px;">
+        <div style="font-family:'Poppins',sans-serif;font-size:2rem;font-weight:800;" class="gradient-text">5,0</div>
+        <div style="display:flex;gap:2px;margin:4px 0;">
+          <span style="font-size:12px;color:#F97316;">★★★★★</span>
+        </div>
+        <div style="font-size:0.7rem;color:#6b7280;">15 avaliações</div>
+      </div>
+
+      <!-- Floating stat 2 -->
+      <div class="hero-stat-card hero-stat-card-2" style="position:absolute;bottom:-16px;left:-16px;z-index:10;min-width:150px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#EFF6FF,#F5F3FF);display:flex;align-items:center;justify-content:center;font-size:1.2rem;">❤️</div>
+          <div>
+            <div style="font-family:'Poppins',sans-serif;font-size:1.3rem;font-weight:800;color:#111827;">100%</div>
+            <div style="font-size:0.7rem;color:#6b7280;">Recomendação</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div style="position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0.5;">
+    <span style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:#6b7280;">Role para baixo</span>
+    <div style="width:1px;height:32px;background:linear-gradient(to bottom,#2563EB,transparent);"></div>
+  </div>
+</section>
+
+<!-- ══════ STATS BAR ══════ -->
+<div class="stats-bar" style="padding:28px 24px;">
+  <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center;">
+    <div class="reveal">
+      <div style="font-family:'Poppins',sans-serif;font-size:2rem;font-weight:800;color:#fff;">5,0 ★</div>
+      <div style="font-size:0.78rem;color:rgba(255,255,255,0.65);text-transform:uppercase;letter-spacing:0.1em;margin-top:4px;">Avaliação</div>
+    </div>
+    <div class="reveal">
+      <div style="font-family:'Poppins',sans-serif;font-size:2rem;font-weight:800;color:#fff;">15+</div>
+      <div style="font-size:0.78rem;color:rgba(255,255,255,0.65);text-transform:uppercase;letter-spacing:0.1em;margin-top:4px;">Pacientes</div>
+    </div>
+    <div class="reveal">
+      <div style="font-family:'Poppins',sans-serif;font-size:2rem;font-weight:800;color:#fff;">100%</div>
+      <div style="font-size:0.78rem;color:rgba(255,255,255,0.65);text-transform:uppercase;letter-spacing:0.1em;margin-top:4px;">Recomendam</div>
+    </div>
+    <div class="reveal">
+      <div style="font-family:'Poppins',sans-serif;font-size:2rem;font-weight:800;color:#fff;">Caruaru</div>
+      <div style="font-size:0.78rem;color:rgba(255,255,255,0.65);text-transform:uppercase;letter-spacing:0.1em;margin-top:4px;">Pernambuco — PE</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ BENEFÍCIOS ══════ -->
+<section id="beneficios" style="padding:100px 24px;background:#f9fafb;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="text-align:center;margin-bottom:64px;" class="reveal">
+      <div class="section-badge mb-4">✨ Por que nos escolher</div>
+      <h2 class="section-title mt-4">Benefícios que fazem a <span class="gradient-text">diferença</span></h2>
+      <p class="section-subtitle mt-4 mx-auto" style="max-width:520px;">Cada detalhe do nosso atendimento é pensado para garantir sua saúde bucal com conforto e segurança.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;" class="benefits-grid">
+      <div class="benefit-card reveal">
+        <div class="benefit-icon" style="background:linear-gradient(135deg,#EFF6FF,#DBEAFE);">🤝</div>
+        <h3 style="font-family:'Poppins',sans-serif;font-size:1.15rem;font-weight:700;color:#111827;margin-bottom:10px;">Atendimento Humanizado</h3>
+        <p style="font-size:0.9rem;color:#6b7280;line-height:1.7;">Você é tratado como pessoa, não como número. Escuta ativa, paciência e atenção desde o primeiro contato.</p>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon" style="background:linear-gradient(135deg,#F5F3FF,#EDE9FE);">⭐</div>
+        <h3 style="font-family:'Poppins',sans-serif;font-size:1.15rem;font-weight:700;color:#111827;margin-bottom:10px;">Nota 5,0 Estrelas</h3>
+        <p style="font-size:0.9rem;color:#6b7280;line-height:1.7;">Avaliação máxima em todas as plataformas. 100% dos pacientes recomendam o consultório.</p>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon" style="background:linear-gradient(135deg,#FFF7ED,#FFEDD5);">👨‍👩‍👧‍👦</div>
+        <h3 style="font-family:'Poppins',sans-serif;font-size:1.15rem;font-weight:700;color:#111827;margin-bottom:10px;">Toda a Família</h3>
+        <p style="font-size:0.9rem;color:#6b7280;line-height:1.7;">Atendemos crianças, adolescentes e adultos. Um único consultório de confiança para toda a família.</p>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon" style="background:linear-gradient(135deg,#F0FDF4,#DCFCE7);">🛡️</div>
+        <h3 style="font-family:'Poppins',sans-serif;font-size:1.15rem;font-weight:700;color:#111827;margin-bottom:10px;">Segurança e Higiene</h3>
+        <p style="font-size:0.9rem;color:#6b7280;line-height:1.7;">Protocolos rigorosos de esterilização e higiene. Ambiente limpo, seguro e acolhedor para todos.</p>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon" style="background:linear-gradient(135deg,#FFF1F2,#FFE4E6);">💬</div>
+        <h3 style="font-family:'Poppins',sans-serif;font-size:1.15rem;font-weight:700;color:#111827;margin-bottom:10px;">Comunicação Clara</h3>
+        <p style="font-size:0.9rem;color:#6b7280;line-height:1.7;">Explicamos cada etapa do seu tratamento de forma simples. Sem jargões, sem mistérios — você decide informado.</p>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon" style="background:linear-gradient(135deg,#EFF6FF,#DBEAFE);">📅</div>
+        <h3 style="font-family:'Poppins',sans-serif;font-size:1.15rem;font-weight:700;color:#111827;margin-bottom:10px;">Agendamento Fácil</h3>
+        <p style="font-size:0.9rem;color:#6b7280;line-height:1.7;">Horário comercial flexível com agendamento simplificado. Encaixamos a consulta na sua rotina.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ COMO FUNCIONA ══════ -->
+<section id="como-funciona" style="padding:100px 24px;background:#fff;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="text-align:center;margin-bottom:64px;" class="reveal">
+      <div class="section-badge mb-4">🚀 Processo simples</div>
+      <h2 class="section-title mt-4">Como <span class="gradient-text">funciona</span></h2>
+      <p class="section-subtitle mt-4 mx-auto" style="max-width:480px;">Do agendamento ao sorriso perfeito, em apenas 4 passos simples.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative;" class="steps-grid">
+      <div class="step-card reveal">
+        <div class="step-num">1</div>
+        <h3 style="font-family:'Poppins',sans-serif;font-size:1.05rem;font-weight:700;color:#111827;margin-bottom:10px;">Agende</h3>
+        <p style="font-size:0.875rem;color:#6b7280;line-height:1.65;">Entre em contato e escolha o melhor horário para você.</p>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-num">2</div>
+        <h3 style="font-family:'Poppins',sans-serif;font-size:1.05rem;font-weight:700;color:#111827;margin-bottom:10px;">Avaliação</h3>
+        <p style="font-size:0.875rem;color:#6b7280;line-height:1.65;">Consulta completa para entender sua necessidade.</p>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-num">3</div>
+        <h3 style="font-family:'Poppins',sans-serif;font-size:1.05rem;font-weight:700;color:#111827;margin-bottom:10px;">Tratamento</h3>
+        <p style="font-size:0.875rem;color:#6b7280;line-height:1.65;">Procedimento personalizado com máximo conforto.</p>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-num">4</div>
+        <h3 style="font-family:'Poppins',sans-serif;font-size:1.05rem;font-weight:700;color:#111827;margin-bottom:10px;">Sorriso!</h3>
+        <p style="font-size:0.875rem;color:#6b7280;line-height:1.65;">Resultado excepcional e acompanhamento contínuo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ DIFERENCIAIS ══════ -->
+<section id="diferenciais" style="padding:100px 24px;background:#f9fafb;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;" class="diff-layout">
+      <div class="reveal">
+        <div class="section-badge mb-4">🏆 Nossos diferenciais</div>
+        <h2 class="section-title mt-4">Por que somos a melhor <span class="gradient-text">escolha?</span></h2>
+        <p class="section-subtitle mt-4">Reconhecida pela comunidade de Caruaru como referência em atendimento humanizado e qualidade técnica.</p>
+        <div style="margin-top:32px;display:flex;flex-direction:column;gap:16px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#2563EB,#7C3AED);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span style="font-size:0.95rem;color:#374151;font-weight:500;">Paciência e cuidado com cada paciente</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#2563EB,#7C3AED);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span style="font-size:0.95rem;color:#374151;font-weight:500;">Ambiente acolhedor e livre de ansiedade</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#2563EB,#7C3AED);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span style="font-size:0.95rem;color:#374151;font-weight:500;">Atendimento infantil especializado e lúdico</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#2563EB,#7C3AED);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span style="font-size:0.95rem;color:#374151;font-weight:500;">Forte recomendação boca a boca na região</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#2563EB,#7C3AED);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span style="font-size:0.95rem;color:#374151;font-weight:500;">Transparência total sobre diagnóstico e valores</span>
+          </div>
+        </div>
+        <button onclick="openDemoModal()" class="btn-primary mt-8" style="margin-top:32px;" id="diff-cta">
+          Quero Agendar →
+        </button>
+      </div>
+      <div class="diff-grid reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div class="diff-card">
+          <div style="font-size:2rem;margin-bottom:12px;">🦷</div>
+          <h4 style="font-family:'Poppins',sans-serif;font-size:1rem;font-weight:700;color:#111827;margin-bottom:8px;">Clínica Geral</h4>
+          <p style="font-size:0.82rem;color:#6b7280;line-height:1.6;">Prevenção, restauração e check-up completo.</p>
+        </div>
+        <div class="diff-card">
+          <div style="font-size:2rem;margin-bottom:12px;">✨</div>
+          <h4 style="font-family:'Poppins',sans-serif;font-size:1rem;font-weight:700;color:#111827;margin-bottom:8px;">Estética</h4>
+          <p style="font-size:0.82rem;color:#6b7280;line-height:1.6;">Clareamento e estética para um sorriso radiante.</p>
+        </div>
+        <div class="diff-card">
+          <div style="font-size:2rem;margin-bottom:12px;">😊</div>
+          <h4 style="font-family:'Poppins',sans-serif;font-size:1rem;font-weight:700;color:#111827;margin-bottom:8px;">Infantil</h4>
+          <p style="font-size:0.82rem;color:#6b7280;line-height:1.6;">Cuidado lúdico e amoroso desde os primeiros dentes.</p>
+        </div>
+        <div class="diff-card">
+          <div style="font-size:2rem;margin-bottom:12px;">🔬</div>
+          <h4 style="font-family:'Poppins',sans-serif;font-size:1rem;font-weight:700;color:#111827;margin-bottom:8px;">Prevenção</h4>
+          <p style="font-size:0.82rem;color:#6b7280;line-height:1.6;">Orientação, higiene e check-up preventivo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ DEPOIMENTOS ══════ -->
+<section id="depoimentos" style="padding:100px 24px;background:#fff;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="text-align:center;margin-bottom:64px;" class="reveal">
+      <div class="section-badge mb-4">💬 Prova social</div>
+      <h2 class="section-title mt-4">O que nossos pacientes <span class="gradient-text">dizem</span></h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;" class="test-grid">
+
+      <div class="testimonial-card reveal">
+        <div style="display:flex;gap:2px;margin-bottom:16px;"><span style="color:#F97316;font-size:1rem;">★★★★★</span></div>
+        <p style="font-size:0.9rem;color:#374151;line-height:1.75;margin-bottom:20px;font-style:italic;">"Sempre tive muito medo de dentista, mas a Dra. Jaqueline me recebeu com tanta calma e paciência que consegui fazer o tratamento sem nenhum estresse. Incrível!"</p>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#2563EB,#7C3AED);display:flex;align-items:center;justify-content:center;font-size:0.85rem;font-weight:700;color:#fff;">MF</div>
+          <div>
+            <div style="font-size:0.88rem;font-weight:600;color:#111827;">Maria Fernanda S.</div>
+            <div style="font-size:0.75rem;color:#6b7280;">Paciente · Salgado, Caruaru</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal">
+        <div style="display:flex;gap:2px;margin-bottom:16px;"><span style="color:#F97316;font-size:1rem;">★★★★★</span></div>
+        <p style="font-size:0.9rem;color:#374151;line-height:1.75;margin-bottom:20px;font-style:italic;">"Levo meu filho de 7 anos lá e ele adora! A doutora tem uma habilidade especial para lidar com crianças. Sai sorrindo de lá. Já indiquei para toda a família!"</p>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#F97316,#7C3AED);display:flex;align-items:center;justify-content:center;font-size:0.85rem;font-weight:700;color:#fff;">CE</div>
+          <div>
+            <div style="font-size:0.88rem;font-weight:600;color:#111827;">Carlos Eduardo M.</div>
+            <div style="font-size:0.75rem;color:#6b7280;">Pai de Paciente · Caruaru</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal">
+        <div style="display:flex;gap:2px;margin-bottom:16px;"><span style="color:#F97316;font-size:1rem;">★★★★★</span></div>
+        <p style="font-size:0.9rem;color:#374151;line-height:1.75;margin-bottom:20px;font-style:italic;">"Profissional exemplar! Atenciosa, pontual e muito cuidadosa. Consultório limpo, organizado e acolhedor. Nota dez sem dúvida alguma!"</p>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#7C3AED,#2563EB);display:flex;align-items:center;justify-content:center;font-size:0.85rem;font-weight:700;color:#fff;">AB</div>
+          <div>
+            <div style="font-size:0.88rem;font-weight:600;color:#111827;">Ana Beatriz R.</div>
+            <div style="font-size:0.75rem;color:#6b7280;">Paciente · Salgado, Caruaru</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Rating summary -->
+    <div style="margin-top:48px;background:linear-gradient(135deg,#f8faff,#fdf4ff);border-radius:20px;padding:36px;display:flex;align-items:center;justify-content:center;gap:48px;flex-wrap:wrap;" class="reveal">
+      <div style="text-align:center;">
+        <div style="font-family:'Poppins',sans-serif;font-size:3.5rem;font-weight:800;" class="gradient-text">5,0</div>
+        <div style="display:flex;gap:4px;justify-content:center;margin:6px 0;"><span style="color:#F97316;font-size:1.2rem;">★★★★★</span></div>
+        <div style="font-size:0.82rem;color:#6b7280;">Média geral</div>
+      </div>
+      <div style="width:1px;height:80px;background:#e5e7eb;"></div>
+      <div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+          <span style="font-size:0.8rem;color:#6b7280;width:80px;">Atendimento</span>
+          <div style="flex:1;background:#e5e7eb;border-radius:100px;height:6px;min-width:140px;overflow:hidden;"><div style="width:100%;height:100%;background:linear-gradient(135deg,#2563EB,#7C3AED);border-radius:100px;"></div></div>
+          <span style="font-size:0.8rem;font-weight:600;color:#111827;">5,0</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+          <span style="font-size:0.8rem;color:#6b7280;width:80px;">Conforto</span>
+          <div style="flex:1;background:#e5e7eb;border-radius:100px;height:6px;min-width:140px;overflow:hidden;"><div style="width:100%;height:100%;background:linear-gradient(135deg,#2563EB,#7C3AED);border-radius:100px;"></div></div>
+          <span style="font-size:0.8rem;font-weight:600;color:#111827;">5,0</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span style="font-size:0.8rem;color:#6b7280;width:80px;">Resultado</span>
+          <div style="flex:1;background:#e5e7eb;border-radius:100px;height:6px;min-width:140px;overflow:hidden;"><div style="width:100%;height:100%;background:linear-gradient(135deg,#2563EB,#7C3AED);border-radius:100px;"></div></div>
+          <span style="font-size:0.8rem;font-weight:600;color:#111827;">5,0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ CTA SECTION ══════ -->
+<section class="cta-section" style="padding:100px 24px;">
+  <div style="position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1600&q=60&fit=crop');background-size:cover;background-position:center;opacity:0.06;"></div>
+  <div style="max-width:800px;margin:0 auto;text-align:center;position:relative;z-index:2;" class="reveal">
+    <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);border-radius:100px;padding:6px 18px;margin-bottom:28px;">
+      <span style="font-size:0.8rem;color:rgba(255,255,255,0.85);font-weight:500;">🎯 Vagas limitadas esta semana</span>
+    </div>
+    <h2 style="font-family:'Poppins',sans-serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:800;color:#fff;line-height:1.15;margin-bottom:20px;">
+      Pronto para transformar<br/>o seu <span style="background:linear-gradient(135deg,#F97316,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">sorriso?</span>
+    </h2>
+    <p style="font-size:1.05rem;color:rgba(255,255,255,0.72);line-height:1.7;margin-bottom:40px;max-width:560px;margin-left:auto;margin-right:auto;">
+      Agende agora sua consulta com a Dra. Jaqueline Samara e dê o primeiro passo para uma saúde bucal de excelência.
+    </p>
+    <div style="display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;">
+      <button onclick="openDemoModal()" class="btn-accent" id="cta-main-btn" style="padding:18px 40px;font-size:1.05rem;">
+        📅 Agendar Minha Consulta
+      </button>
+      <a href="tel:+5581995835980" style="display:inline-flex;align-items:center;gap:8px;color:rgba(255,255,255,0.75);font-size:0.9rem;font-weight:500;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.75)'">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+        (81) 99583-5980
+      </a>
+    </div>
+    <!-- Guarantees -->
+    <div style="display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;margin-top:36px;padding-top:28px;border-top:1px solid rgba(255,255,255,0.1);">
+      <span style="font-size:0.8rem;color:rgba(255,255,255,0.55);display:flex;align-items:center;gap:6px;"><span>✅</span> Sem compromisso</span>
+      <span style="font-size:0.8rem;color:rgba(255,255,255,0.55);display:flex;align-items:center;gap:6px;"><span>✅</span> Agendamento rápido</span>
+      <span style="font-size:0.8rem;color:rgba(255,255,255,0.55);display:flex;align-items:center;gap:6px;"><span>✅</span> Atendimento humanizado</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ FAQ ══════ -->
+<section id="faq" style="padding:100px 24px;background:#f9fafb;">
+  <div style="max-width:780px;margin:0 auto;">
+    <div style="text-align:center;margin-bottom:64px;" class="reveal">
+      <div class="section-badge mb-4">❓ Dúvidas frequentes</div>
+      <h2 class="section-title mt-4">Perguntas <span class="gradient-text">Frequentes</span></h2>
+    </div>
+
+    <div style="background:#fff;border-radius:20px;padding:12px 36px;box-shadow:0 4px 24px rgba(0,0,0,0.06);border:1px solid rgba(0,0,0,0.05);" class="reveal">
+
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          Como faço para agendar uma consulta?
+          <div class="icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </div>
+        </button>
+        <div class="faq-content">Você pode agendar diretamente pelo WhatsApp ou por telefone. O processo é rápido e simples — basta escolher o dia e horário mais conveniente para você.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          Vocês atendem crianças?
+          <div class="icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </div>
+        </button>
+        <div class="faq-content">Sim! A Dra. Jaqueline tem uma abordagem especial e lúdica para atendimento infantil. Muitas crianças que tinham medo de dentista adoram as consultas conosco.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          Quais são os horários de atendimento?
+          <div class="icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </div>
+        </button>
+        <div class="faq-content">Atendemos em horário comercial, de segunda a sexta-feira. O agendamento é feito de forma personalizada para se adequar à sua rotina. Entre em contato e encontraremos o melhor horário.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          Onde fica o consultório?
+          <div class="icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </div>
+        </button>
+        <div class="faq-content">O consultório fica localizado no bairro Salgado, em Caruaru — Pernambuco. Entre em contato pelo WhatsApp para obter o endereço completo e informações de como chegar.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          A primeira consulta é gratuita?
+          <div class="icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </div>
+        </button>
+        <div class="faq-content">Entre em contato pelo WhatsApp ou telefone para verificar as condições atuais. Buscamos sempre oferecer as melhores condições e facilitar o acesso ao cuidado com sua saúde bucal.</div>
+      </div>
+
+      <div class="faq-item" style="border-bottom:none;">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          Vocês aceitam convênios?
+          <div class="icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </div>
+        </button>
+        <div class="faq-content">Entre em contato diretamente com o consultório para verificar os convênios e formas de pagamento aceitas. Trabalhamos para tornar o cuidado odontológico acessível a todos.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════ FOOTER ══════ -->
+<footer style="padding:60px 24px 32px;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:48px;" class="footer-grid">
+
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+          <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#2563EB,#7C3AED);display:flex;align-items:center;justify-content:center;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M12 22c0-5.523 0-8.284 0-10C12 7.716 12 5 9 3c-3 0-5 2.5-5 5.5 0 4.5 3 6.5 3 6.5"/><path d="M12 22c0-5.523 0-8.284 0-10 0-4.284 0-7 3-9 3 0 5 2.5 5 5.5 0 4.5-3 6.5-3 6.5"/></svg>
+          </div>
+          <div>
+            <div style="font-family:'Poppins',sans-serif;font-size:0.95rem;font-weight:700;color:#fff;">Dra. Jaqueline Samara</div>
+            <div style="font-size:0.65rem;color:#64748b;letter-spacing:0.08em;text-transform:uppercase;">Odontologia</div>
+          </div>
+        </div>
+        <p style="font-size:0.875rem;color:#64748b;line-height:1.7;margin-bottom:24px;max-width:280px;">Atendimento odontológico humanizado no bairro Salgado, Caruaru — Pernambuco. Cuide do seu sorriso com quem realmente se importa.</p>
+        <div style="display:flex;gap:12px;">
+          <div style="width:36px;height:36px;border-radius:8px;background:#1e293b;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background='#2563EB'" onmouseout="this.style.background='#1e293b'">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#94a3b8"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </div>
+          <div style="width:36px;height:36px;border-radius:8px;background:#1e293b;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background='#7C3AED'" onmouseout="this.style.background='#1e293b'">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </div>
+          <div style="width:36px;height:36px;border-radius:8px;background:#1e293b;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background='#25D366'" onmouseout="this.style.background='#1e293b'">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#94a3b8"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h5 style="font-family:'Poppins',sans-serif;font-size:0.875rem;font-weight:700;color:#fff;margin-bottom:20px;text-transform:uppercase;letter-spacing:0.08em;">Navegação</h5>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <a href="#beneficios"    class="footer-link">Benefícios</a>
+          <a href="#como-funciona" class="footer-link">Como Funciona</a>
+          <a href="#diferenciais"  class="footer-link">Diferenciais</a>
+          <a href="#depoimentos"   class="footer-link">Depoimentos</a>
+          <a href="#faq"           class="footer-link">FAQ</a>
+        </div>
+      </div>
+
+      <div>
+        <h5 style="font-family:'Poppins',sans-serif;font-size:0.875rem;font-weight:700;color:#fff;margin-bottom:20px;text-transform:uppercase;letter-spacing:0.08em;">Contato</h5>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <a href="tel:+5581995835980" class="footer-link" style="display:flex;align-items:center;gap:8px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+            (81) 99583-5980
+          </a>
+          <span class="footer-link" style="display:flex;align-items:center;gap:8px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Salgado, Caruaru — PE
+          </span>
+          <span class="footer-link" style="display:flex;align-items:center;gap:8px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Horário Comercial
+          </span>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="border-top:1px solid #1e293b;padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <p style="font-size:0.78rem;color:#475569;">© 2026 Consultório Odontológico Dra. Jaqueline Samara. Todos os direitos reservados.</p>
+      <div style="display:inline-flex;align-items:center;gap:6px;background:#1e293b;border:1px solid rgba(37,99,235,0.2);border-radius:100px;padding:5px 14px;">
+        <div style="width:6px;height:6px;border-radius:50%;background:#22c55e;"></div>
+        <span style="font-size:0.72rem;color:#64748b;">Site Demonstrativo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Floating CTA -->
+<div id="floatingCta" style="position:fixed;bottom:24px;right:24px;z-index:9998;transform:translateY(80px);opacity:0;transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1);">
+  <button onclick="openDemoModal()" class="btn-accent" id="floating-cta-btn" style="padding:14px 24px;font-size:0.85rem;border-radius:100px;box-shadow:0 8px 32px rgba(249,115,22,0.4);">
+    📅 Agendar Consulta
+  </button>
+</div>
+
+<!-- Responsive fixes -->
+<style>
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
+    .diff-layout { grid-template-columns: 1fr !important; gap: 40px !important; }
+    .footer-grid { grid-template-columns: 1fr !important; }
+    .test-grid { grid-template-columns: 1fr !important; }
+    .benefits-grid { grid-template-columns: 1fr 1fr !important; }
+  }
+  @media (max-width: 600px) {
+    .benefits-grid { grid-template-columns: 1fr !important; }
+    .demo-modal { padding: 36px 24px !important; }
+  }
+</style>
+
+<script>
+  gsap.registerPlugin(ScrollTrigger);
+
+  // ── HEADER SCROLL
+  const hdr = document.getElementById('mainHeader');
+  window.addEventListener('scroll', () => {
+    hdr.classList.toggle('scrolled', window.scrollY > 60);
+    const fc = document.getElementById('floatingCta');
+    if (window.scrollY > 400) {
+      fc.style.opacity = '1'; fc.style.transform = 'translateY(0)';
+    } else {
+      fc.style.opacity = '0'; fc.style.transform = 'translateY(80px)';
+    }
+  });
+
+  // ── HERO ENTRANCE
+  const tl = gsap.timeline({ delay: 0.15 });
+  tl.to('#heroBadge',   { opacity:1, y:0, duration:0.6, ease:'power3.out' })
+    .to('#heroH1',      { opacity:1, y:0, duration:0.8, ease:'power3.out' }, '-=0.3')
+    .to('#heroP',       { opacity:1, y:0, duration:0.7, ease:'power3.out' }, '-=0.5')
+    .to('#heroActions', { opacity:1, y:0, duration:0.6, ease:'power3.out' }, '-=0.4')
+    .to('#heroTrust',   { opacity:1, y:0, duration:0.6, ease:'power3.out' }, '-=0.3');
+
+  // ── SCROLL REVEALS
+  document.querySelectorAll('.reveal').forEach(el => {
+    gsap.fromTo(el, { opacity:0, y:30 }, {
+      opacity:1, y:0, duration:0.8, ease:'power3.out',
+      scrollTrigger: { trigger:el, start:'top 87%', toggleActions:'play none none none' }
+    });
+  });
+
+  // ── MOBILE NAV
+  function toggleNav() {
+    document.getElementById('mobileNav').classList.toggle('open');
+  }
+
+  // ── DEMO MODAL
+  function openDemoModal() {
+    document.getElementById('demoModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeDemoModal() {
+    document.getElementById('demoModal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('demoModal').addEventListener('click', function(e) {
+    if (e.target === this) closeDemoModal();
+  });
+
+  // ── FAQ ACCORDION
+  function toggleFaq(btn) {
+    const content = btn.nextElementSibling;
+    const isOpen = content.classList.contains('open');
+    // close all
+    document.querySelectorAll('.faq-content').forEach(c => c.classList.remove('open'));
+    document.querySelectorAll('.faq-btn').forEach(b => b.classList.remove('open'));
+    if (!isOpen) {
+      content.classList.add('open');
+      btn.classList.add('open');
+    }
+  }
+
+  // ── RESPONSIVE FIXES
+  function applyResponsive() {
+    const w = window.innerWidth;
+    // steps grid
+    const sg = document.querySelector('.steps-grid');
+    if (sg) sg.style.gridTemplateColumns = w < 768 ? '1fr' : 'repeat(4,1fr)';
+  }
+  applyResponsive();
+  window.addEventListener('resize', applyResponsive);
+</script>
+</body>
+</html>
